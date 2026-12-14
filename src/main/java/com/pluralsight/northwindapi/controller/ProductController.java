@@ -1,58 +1,58 @@
 package com.pluralsight.northwindapi.controller;
 
 import com.pluralsight.northwindapi.model.Product;
+import com.pluralsight.northwindapi.repository.ProductRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
+//import java.math.BigDecimal;
+//import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
-    private List<Product> products = new ArrayList<>();
 
-    public ProductController() {
-        products.add(new Product(1, "Chai", new BigDecimal("18.00")));
-        products.add(new Product(2, "Chang", new BigDecimal("19.00")));
-        products.add(new Product(3, "Aniseed Syrup", new BigDecimal("10.00")));
-        products.add(new Product(4, "Chef Anton's Cajun Seasoning", new BigDecimal("22.00")));
+    private final ProductRepository productRepository;
+
+    public ProductController(ProductRepository productRepository) {
+        this.productRepository = productRepository;
     }
 
     @GetMapping
     public List<Product> getAllProducts() {
-        return products;
+        return productRepository.findAll();
     }
 
     @GetMapping("/{id}")
-    public Product getProductById(@PathVariable int id) {
-        for (Product product : products) {
-            if (product.getProductId() == id) {
-                return product;
-            }
+    public ResponseEntity<Product> getProductById(@PathVariable int id) {
+        Optional<Product> product = productRepository.findById(id);
+        if (product.isPresent()) {
+            return ResponseEntity.ok(product.get());
         }
-        return null;
+        return ResponseEntity.notFound().build();
     }
 
-    @PostMapping
-    public Product addProduct(@RequestBody Product product) {
-        product.setProductId(products.size() + 1);
-        products.add(product);
-        return product;
-    }
+//    @PostMapping
+//    public Product addProduct(@RequestBody Product product) {
+//        product.setProductId(products.size() + 1);
+//        products.add(product);
+//        return product;
+//    }
 
     @GetMapping("/count")
-    public int getProductCount() {
-        return products.size();
+    public long getProductCount() {
+        return productRepository.count();
     }
-    @GetMapping("/search")
-    public List<Product> searchProducts(@RequestParam String name) {
-        List<Product> matches = new ArrayList<>();
-        for (Product product : products) {
-            if (product.getProductName().toLowerCase().contains(name.toLowerCase())) {
-                matches.add(product);
-            }
-        }
-        return matches;
-    }
+//    @GetMapping("/search")
+//    public List<Product> searchProducts(@RequestParam String name) {
+//        List<Product> matches = new ArrayList<>();
+//        for (Product product : products) {
+//            if (product.getProductName().toLowerCase().contains(name.toLowerCase())) {
+//                matches.add(product);
+//            }
+//        }
+//        return matches;
+//    }
 }
