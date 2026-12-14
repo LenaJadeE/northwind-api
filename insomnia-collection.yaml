@@ -104,6 +104,42 @@ collection:
         send: true
         store: true
       rebuildPath: true
+  - url: http://localhost:8080/api/suppliers
+    name: Get all suppliers
+    meta:
+      id: req_1d4200b897254ad5bb22c6e613aca7ab
+      created: 1797282572350
+      modified: 1797282779171
+      isPrivate: false
+      description: ""
+      sortKey: -1797282572350
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/suppliers/2
+    name: Get supplier 2
+    meta:
+      id: req_cbc1c8b311ee4c96a56bbc3e9e891b24
+      created: 1797282787196
+      modified: 1797282802743
+      isPrivate: false
+      description: ""
+      sortKey: -1797282787196
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
 cookieJar:
   name: Default Jar
   meta:
