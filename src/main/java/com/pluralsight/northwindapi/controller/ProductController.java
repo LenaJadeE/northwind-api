@@ -40,4 +40,10 @@ public class ProductController {
         products.add(product);
         return product;
     }
+
+    @GetMapping("/count")
+    public int getProductCount() {
+        return products.size();
+    }
+
 }
