@@ -2,6 +2,7 @@ package com.pluralsight.northwindapi.controller;
 
 import com.pluralsight.northwindapi.model.Product;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -24,5 +25,15 @@ public class ProductController {
     @GetMapping
     public List<Product> getAllProducts() {
         return products;
+    }
+
+    @GetMapping("/{id}")
+    public Product getProductById(@PathVariable int id) {
+        for (Product product : products) {
+            if (product.getProductId() == id) {
+                return product;
+            }
+        }
+        return null;
     }
 }
