@@ -45,5 +45,14 @@ public class ProductController {
     public int getProductCount() {
         return products.size();
     }
-
+    @GetMapping("/search")
+    public List<Product> searchProducts(@RequestParam String name) {
+        List<Product> matches = new ArrayList<>();
+        for (Product product : products) {
+            if (product.getProductName().toLowerCase().contains(name.toLowerCase())) {
+                matches.add(product);
+            }
+        }
+        return matches;
+    }
 }
