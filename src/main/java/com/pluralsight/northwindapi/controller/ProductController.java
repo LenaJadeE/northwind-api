@@ -62,14 +62,13 @@ public class ProductController {
         return ResponseEntity.noContent().build();
     }
 
-//    @GetMapping("/search")
-//    public List<Product> searchProducts(@RequestParam String name) {
-//        List<Product> matches = new ArrayList<>();
-//        for (Product product : products) {
-//            if (product.getProductName().toLowerCase().contains(name.toLowerCase())) {
-//                matches.add(product);
-//            }
-//        }
-//        return matches;
-//    }
+    @GetMapping("/search")
+    public List<Product> searchProducts(@RequestParam String name) {
+        return productService.searchByName(name);
+    }
+
+    @GetMapping("/category/{categoryId}")
+    public List<Product> getProductsByCategory(@PathVariable int categoryId) {
+        return productService.getProductsByCategory(categoryId);
+    }
 }
