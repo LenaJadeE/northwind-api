@@ -19,6 +19,10 @@ public class Product {
     @Column(name = "CategoryID")
     private Integer categoryId;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CategoryID", insertable = false, updatable = false)
+    private Category category;
+
     @Column(name = "UnitPrice")
     private BigDecimal unitPrice;
 
@@ -71,5 +75,13 @@ public class Product {
 
     public void setUnitsInStock(Integer unitsInStock) {
         this.unitsInStock = unitsInStock;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 }
