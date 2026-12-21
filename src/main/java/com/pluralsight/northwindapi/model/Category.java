@@ -1,7 +1,9 @@
 package com.pluralsight.northwindapi.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
+@JsonIgnoreProperties("hibernateLazyInitializer")
 @Entity
 @Table(name = "categories")
 public class Category {
